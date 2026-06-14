@@ -7,38 +7,39 @@ import { tools } from "@/application/constants/tools";
 const toolHowItWorks: Record<string, string[]> = {
   "compress-pdf": [
     "Select or drag your PDF file into the upload area.",
-    "Click compress. The tool analyzes your PDF and applies lossless optimization, then re-encodes images at a lower quality if needed.",
-    "Download your compressed PDF. Typical reduction is 30-70% for image-heavy documents.",
+    "Choose a compression level: Lossless, Balanced, or Maximum.",
+    "Click compress. The tool analyzes your PDF and applies the best strategy.",
+    "Download your compressed PDF. Typical reduction is 30-70%.",
   ],
   "merge-pdf": [
     "Drop two or more PDF files into the upload area.",
-    "Files are listed in the order they will be merged. Remove any you don't need.",
-    "Click merge. The tool combines all pages into a single PDF and downloads it.",
+    "Files are listed in order. Remove any you don't need.",
+    "Click merge. All pages combine into a single PDF.",
   ],
   "split-pdf": [
-    "Upload your PDF. The tool reads it and shows the total page count.",
-    "Enter the pages you want to extract. Use commas for individual pages (1,3,5) or dashes for ranges (1-8).",
-    "Click extract. A new PDF containing only those pages is generated and downloaded.",
+    "Upload your PDF. The tool shows the total page count.",
+    "Enter pages to extract: commas for individual (1,3,5) or dashes for ranges (1-8).",
+    "Click extract. A new PDF with only those pages is generated.",
   ],
   "compress-image": [
     "Upload a JPEG, PNG, or WebP image.",
-    "The tool reduces file size by optimizing compression and scaling down if the image is larger than 1920px.",
-    "Download your compressed image. Most images reduce by 50-80% with no visible quality loss.",
+    "Adjust settings: target size, resolution, quality, and output format.",
+    "Click compress. Download your optimized image.",
   ],
   "resize-image": [
     "Upload an image and enter the target width and height in pixels.",
-    "The tool scales the image to your exact dimensions using canvas rendering.",
-    "Download the resized image. Useful for profile photos, thumbnails, or web assets.",
+    "The tool scales the image to your exact dimensions.",
+    "Download the resized image.",
   ],
   "remove-background": [
     "Upload a photo with a clear subject (person, object, product).",
-    "The AI model analyzes the image and identifies the foreground subject.",
-    "A transparent PNG is generated with the background removed. Download it for use in designs, presentations, or profiles.",
+    "The AI model analyzes the image and identifies the foreground.",
+    "A transparent PNG is generated. Download it for your designs.",
   ],
   "color-picker": [
     "Upload any image — a photo, screenshot, or design file.",
     "Click anywhere on the image to pick that exact color.",
-    "The hex and RGB values are shown. Click copy to save the color code to your clipboard.",
+    "Copy the hex or RGB value to your clipboard.",
   ],
 };
 
@@ -55,33 +56,45 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
   const steps = toolHowItWorks[tool.slug] || [];
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <Link
         href="/"
-        className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+        className="text-sm text-muted-foreground hover:text-foreground transition-colors"
       >
         ← All Tools
       </Link>
 
-      <div className="mt-6 mb-8">
-        <h1 className="text-xl font-medium">{tool.name}</h1>
-        <p className="text-sm text-muted-foreground mt-1">{tool.description}</p>
-        <p className="text-xs text-muted-foreground mt-2">
-          Runs in your browser. Nothing is uploaded.
+      <div className="mt-8 mb-10">
+        <h1 className="text-3xl font-semibold tracking-tight">{tool.name}</h1>
+        <p className="text-base text-muted-foreground mt-2 max-w-xl leading-relaxed">
+          {tool.description}
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_200px] gap-8">
+      {/* Feature badges */}
+      <div className="flex flex-wrap gap-3 mb-8">
+        {["100% browser-based", "No upload required", "Free forever", "Fast processing"].map((badge) => (
+          <span
+            key={badge}
+            className="px-3 py-1 text-xs border border-border text-muted-foreground"
+          >
+            {badge}
+          </span>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-10">
         <div>{children}</div>
 
-        <aside className="space-y-6">
+        <aside className="space-y-8">
           {steps.length > 0 && (
             <div>
-              <p className="text-xs font-medium mb-2">How it works</p>
-              <ol className="space-y-2">
+              <p className="text-sm font-semibold mb-3">How it works</p>
+              <ol className="space-y-3">
                 {steps.map((step, i) => (
-                  <li key={i} className="text-xs text-muted-foreground leading-relaxed">
-                    <span className="text-foreground/40">{i + 1}.</span> {step}
+                  <li key={i} className="text-sm text-muted-foreground leading-relaxed flex gap-3">
+                    <span className="text-border font-mono text-xs mt-0.5 shrink-0">{i + 1}.</span>
+                    <span>{step}</span>
                   </li>
                 ))}
               </ol>
@@ -90,13 +103,13 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
 
           {relatedTools.length > 0 && (
             <div>
-              <p className="text-xs font-medium mb-2">Related</p>
-              <ul className="space-y-1.5">
+              <p className="text-sm font-semibold mb-3">Related tools</p>
+              <ul className="space-y-2">
                 {relatedTools.map((t) => (
                   <li key={t.slug}>
                     <Link
                       href={t.href}
-                      className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+                      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
                     >
                       {t.name}
                     </Link>
@@ -105,6 +118,13 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
               </ul>
             </div>
           )}
+
+          <div className="border-t border-border pt-6">
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              All processing happens in your browser.
+              Your files are never uploaded to any server.
+            </p>
+          </div>
         </aside>
       </div>
     </div>

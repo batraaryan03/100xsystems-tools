@@ -57,11 +57,11 @@ export function ToolCard({ tool }: { tool: Tool }) {
             />
           </div>
         )}
-        <div className="p-4">
-          <h3 className="text-sm font-medium">{tool.name}</h3>
-          <p className="text-xs text-muted-foreground mt-1">{tool.description}</p>
+        <div className="p-5">
+          <h3 className="text-base font-medium">{tool.name}</h3>
+          <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">{tool.description}</p>
           {image && (
-            <p className="text-[10px] text-muted-foreground/50 mt-2">
+            <p className="text-xs text-muted-foreground/50 mt-3">
               {image.credit} / Unsplash
             </p>
           )}
