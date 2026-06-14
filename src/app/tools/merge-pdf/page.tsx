@@ -68,11 +68,12 @@ export default function MergePDFPage() {
 
   return (
     <ToolPageLayout tool={tool}>
-      <div className="space-y-4">
+      <div className="space-y-6">
+        {/* Upload Area */}
         <div
           onDrop={onDrop}
           onDragOver={(e) => e.preventDefault()}
-          className="border border-dashed border-border p-10 text-center hover:border-foreground/30 transition-colors cursor-pointer"
+          className="neu-convex rounded-3xl p-12 text-center cursor-pointer hover:shadow-lg transition-all duration-300 group"
         >
           <input
             type="file"
@@ -83,7 +84,12 @@ export default function MergePDFPage() {
             id="merge-pdf-input"
           />
           <label htmlFor="merge-pdf-input" className="cursor-pointer">
-            <p className="text-sm">
+            <div className="neu-pressed rounded-full w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+              <svg className="w-6 h-6 text-muted-foreground group-hover:text-foreground transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+              </svg>
+            </div>
+            <p className="text-sm font-medium">
               Drop PDFs here, or <span className="underline">browse</span>
             </p>
             <p className="text-xs text-muted-foreground mt-1">Select 2 or more</p>
@@ -93,40 +99,46 @@ export default function MergePDFPage() {
         {files.length > 0 && (
           <div className="space-y-2">
             {files.map((file, i) => (
-              <div key={i} className="flex items-center gap-3 py-2 border-b border-border">
-                <span className="text-xs text-muted-foreground">{i + 1}.</span>
+              <div key={i} className="glass rounded-xl p-3 flex items-center gap-3">
+                <span className="text-xs text-muted-foreground font-mono">{i + 1}.</span>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm truncate">{file.name}</p>
                   <p className="text-xs text-muted-foreground">{formatBytes(file.size)}</p>
                 </div>
-                <button onClick={() => removeFile(i)} className="text-xs text-muted-foreground hover:text-foreground">
+                <button onClick={() => removeFile(i)} className="glass rounded-lg px-2 py-1 text-xs text-muted-foreground hover:text-foreground">
                   remove
                 </button>
               </div>
             ))}
-            <Button
+            <button
               onClick={handleMerge}
               disabled={files.length < 2 || state.status === "processing"}
-              className="w-full bg-foreground text-background hover:bg-foreground/90 h-9 text-xs"
+              className="w-full bg-foreground text-background rounded-xl py-3.5 text-sm font-medium hover:bg-foreground/90 transition-all duration-200 disabled:opacity-50"
             >
               Merge {files.length} PDFs
-            </Button>
+            </button>
           </div>
         )}
 
         {state.status === "error" && (
-          <p className="text-xs text-red-600">{state.error}</p>
+          <div className="glass rounded-xl p-4">
+            <p className="text-sm text-red-600">{state.error}</p>
+          </div>
         )}
 
         {state.status === "done" && result && (
-          <div className="space-y-3">
-            <p className="text-xs">
-              {result.totalPages} pages — {formatBytes(result.blob.size)}
-            </p>
-            <Button onClick={handleDownload} className="w-full bg-foreground text-background hover:bg-foreground/90 h-9 text-xs">
+          <div className="space-y-4">
+            <div className="glass rounded-2xl p-6 text-center">
+              <p className="text-2xl font-semibold">{result.totalPages} pages</p>
+              <p className="text-xs text-muted-foreground mt-1">{formatBytes(result.blob.size)}</p>
+            </div>
+            <button
+              onClick={handleDownload}
+              className="w-full bg-foreground text-background rounded-xl py-3.5 text-sm font-medium hover:bg-foreground/90 transition-all duration-200"
+            >
               Download
-            </Button>
-            <button onClick={() => { setFiles([]); setResult(null); setState({ status: "idle" }); }} className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+            </button>
+            <button onClick={() => { setFiles([]); setResult(null); setState({ status: "idle" }); }} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               Merge more
             </button>
           </div>

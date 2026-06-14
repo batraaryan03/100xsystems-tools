@@ -57,63 +57,77 @@ export default function ResizeImagePage() {
 
   return (
     <ToolPageLayout tool={tool}>
-      <div className="space-y-4">
-        <FileUpload
-          accept={tool.fileTypes}
-          maxSize={tool.maxFileSize}
-          file={file}
-          preview={preview}
-          onDrop={onDrop}
-          onInputChange={onInputChange}
-          onReset={reset}
-          inputRef={inputRef}
-        />
+      <div className="space-y-6">
+        <div className="">
+          <FileUpload
+            accept={tool.fileTypes}
+            maxSize={tool.maxFileSize}
+            file={file}
+            preview={preview}
+            onDrop={onDrop}
+            onInputChange={onInputChange}
+            onReset={reset}
+            inputRef={inputRef}
+          />
+        </div>
 
         {file && state.status === "idle" && (
-          <div className="space-y-3">
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="text-xs text-muted-foreground mb-1 block">Width</label>
-                <Input
-                  type="number"
-                  value={width}
-                  onChange={(e) => setWidth(Number(e.target.value))}
-                  className="bg-white border-border h-9 text-sm"
-                />
-              </div>
-              <div>
-                <label className="text-xs text-muted-foreground mb-1 block">Height</label>
-                <Input
-                  type="number"
-                  value={height}
-                  onChange={(e) => setHeight(Number(e.target.value))}
-                  className="bg-white border-border h-9 text-sm"
-                />
+          <div className="space-y-4">
+            <div className="glass rounded-xl p-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="text-xs text-muted-foreground mb-1.5 block">Width (px)</label>
+                  <Input
+                    type="number"
+                    value={width}
+                    onChange={(e) => setWidth(Number(e.target.value))}
+                    className="bg-transparent border-border/50 h-10 text-sm neu-pressed rounded-xl"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs text-muted-foreground mb-1.5 block">Height (px)</label>
+                  <Input
+                    type="number"
+                    value={height}
+                    onChange={(e) => setHeight(Number(e.target.value))}
+                    className="bg-transparent border-border/50 h-10 text-sm neu-pressed rounded-xl"
+                  />
+                </div>
               </div>
             </div>
-            <Button onClick={handleResize} className="w-full bg-foreground text-background hover:bg-foreground/90 h-9 text-xs">
+            <button
+              onClick={handleResize}
+              className="w-full bg-foreground text-background rounded-xl py-3.5 text-sm font-medium hover:bg-foreground/90 transition-all duration-200"
+            >
               Resize
-            </Button>
+            </button>
           </div>
         )}
 
         {state.status === "processing" && (
-          <p className="text-xs text-muted-foreground">{state.message || "Processing..."}</p>
+          <div className="glass rounded-xl p-4">
+            <p className="text-sm text-muted-foreground">{state.message || "Processing..."}</p>
+          </div>
         )}
 
         {state.status === "error" && (
-          <p className="text-xs text-red-600">{state.error}</p>
+          <div className="glass rounded-xl p-4">
+            <p className="text-sm text-red-600">{state.error}</p>
+          </div>
         )}
 
         {state.status === "done" && result && (
-          <div className="space-y-3">
-            <p className="text-xs">
-              {width} × {height}px
-            </p>
-            <Button onClick={handleDownload} className="w-full bg-foreground text-background hover:bg-foreground/90 h-9 text-xs">
+          <div className="space-y-4">
+            <div className="glass rounded-2xl p-6 text-center">
+              <p className="text-2xl font-semibold">{width} × {height}px</p>
+            </div>
+            <button
+              onClick={handleDownload}
+              className="w-full bg-foreground text-background rounded-xl py-3.5 text-sm font-medium hover:bg-foreground/90 transition-all duration-200"
+            >
               Download
-            </Button>
-            <button onClick={reset} className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+            </button>
+            <button onClick={reset} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               Resize another
             </button>
           </div>

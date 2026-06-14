@@ -83,56 +83,75 @@ export default function SplitPDFPage() {
 
   return (
     <ToolPageLayout tool={tool}>
-      <div className="space-y-4">
-        <FileUpload
-          accept={tool.fileTypes}
-          maxSize={tool.maxFileSize}
-          file={file}
-          preview={preview}
-          onDrop={onDrop}
-          onInputChange={onInputChange}
-          onReset={reset}
-          inputRef={inputRef}
-        />
+      <div className="space-y-6">
+        <div className="">
+          <FileUpload
+            accept={tool.fileTypes}
+            maxSize={tool.maxFileSize}
+            file={file}
+            preview={preview}
+            onDrop={onDrop}
+            onInputChange={onInputChange}
+            onReset={reset}
+            inputRef={inputRef}
+          />
+        </div>
 
         {file && state.status === "idle" && (
-          <Button onClick={handleLoad} className="w-full bg-foreground text-background hover:bg-foreground/90 h-9 text-xs">
-            Load
-          </Button>
+          <button
+            onClick={handleLoad}
+            className="w-full bg-foreground text-background rounded-xl py-3.5 text-sm font-medium hover:bg-foreground/90 transition-all duration-200"
+          >
+            Load PDF
+          </button>
         )}
 
         {totalPages > 0 && !result && state.status !== "processing" && (
-          <div className="space-y-3">
-            <p className="text-xs text-muted-foreground">
-              {totalPages} pages. Enter pages (e.g. 1,3,5-8).
-            </p>
-            <Input
-              placeholder="1,3,5-8"
-              value={pageRange}
-              onChange={(e) => setPageRange(e.target.value)}
-              className="bg-white border-border h-9 text-sm"
-            />
-            <Button onClick={handleSplit} className="w-full bg-foreground text-background hover:bg-foreground/90 h-9 text-xs">
+          <div className="space-y-4">
+            <div className="glass rounded-xl p-4">
+              <p className="text-sm text-muted-foreground mb-3">
+                {totalPages} pages. Enter pages (e.g. 1,3,5-8).
+              </p>
+              <Input
+                placeholder="1,3,5-8"
+                value={pageRange}
+                onChange={(e) => setPageRange(e.target.value)}
+                className="bg-transparent border-border/50 h-10 text-sm neu-pressed rounded-xl"
+              />
+            </div>
+            <button
+              onClick={handleSplit}
+              className="w-full bg-foreground text-background rounded-xl py-3.5 text-sm font-medium hover:bg-foreground/90 transition-all duration-200"
+            >
               Extract
-            </Button>
+            </button>
           </div>
         )}
 
         {state.status === "processing" && (
-          <p className="text-xs text-muted-foreground">{state.message || "Processing..."}</p>
+          <div className="glass rounded-xl p-4">
+            <p className="text-sm text-muted-foreground">{state.message || "Processing..."}</p>
+          </div>
         )}
 
         {state.status === "error" && (
-          <p className="text-xs text-red-600">{state.error}</p>
+          <div className="glass rounded-xl p-4">
+            <p className="text-sm text-red-600">{state.error}</p>
+          </div>
         )}
 
         {state.status === "done" && result && (
-          <div className="space-y-3">
-            <p className="text-xs">{formatBytes(result.size)}</p>
-            <Button onClick={handleDownload} className="w-full bg-foreground text-background hover:bg-foreground/90 h-9 text-xs">
+          <div className="space-y-4">
+            <div className="glass rounded-2xl p-6 text-center">
+              <p className="text-2xl font-semibold">{formatBytes(result.size)}</p>
+            </div>
+            <button
+              onClick={handleDownload}
+              className="w-full bg-foreground text-background rounded-xl py-3.5 text-sm font-medium hover:bg-foreground/90 transition-all duration-200"
+            >
               Download
-            </Button>
-            <button onClick={reset} className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+            </button>
+            <button onClick={reset} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               Split another
             </button>
           </div>

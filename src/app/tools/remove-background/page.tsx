@@ -74,31 +74,36 @@ export default function RemoveBackgroundPage() {
 
   return (
     <ToolPageLayout tool={tool}>
-      <div className="space-y-4">
-        <FileUpload
-          accept={tool.fileTypes}
-          maxSize={tool.maxFileSize}
-          file={file}
-          preview={preview}
-          onDrop={onDrop}
-          onInputChange={onInputChange}
-          onReset={reset}
-          inputRef={inputRef}
-        />
+      <div className="space-y-6">
+        <div className="">
+          <FileUpload
+            accept={tool.fileTypes}
+            maxSize={tool.maxFileSize}
+            file={file}
+            preview={preview}
+            onDrop={onDrop}
+            onInputChange={onInputChange}
+            onReset={reset}
+            inputRef={inputRef}
+          />
+        </div>
 
         {file && state.status === "idle" && (
-          <Button onClick={handleRemoveBg} className="w-full bg-foreground text-background hover:bg-foreground/90 h-9 text-xs">
+          <button
+            onClick={handleRemoveBg}
+            className="w-full bg-foreground text-background rounded-xl py-3.5 text-sm font-medium hover:bg-foreground/90 transition-all duration-200"
+          >
             Remove Background
-          </Button>
+          </button>
         )}
 
         {state.status === "processing" && (
-          <div className="space-y-2">
-            <p className="text-xs text-muted-foreground">{state.message || "Processing..."}</p>
+          <div className="glass rounded-xl p-4 space-y-3">
+            <p className="text-sm text-muted-foreground">{state.message || "Processing..."}</p>
             {state.progress !== undefined && (
-              <div className="w-full bg-muted h-0.5">
+              <div className="w-full bg-border/50 rounded-full h-1.5">
                 <div
-                  className="bg-foreground h-0.5 transition-all duration-300"
+                  className="bg-foreground h-1.5 rounded-full transition-all duration-300"
                   style={{ width: `${state.progress}%` }}
                 />
               </div>
@@ -107,18 +112,23 @@ export default function RemoveBackgroundPage() {
         )}
 
         {state.status === "error" && (
-          <p className="text-xs text-red-600">{state.error}</p>
+          <div className="glass rounded-xl p-4">
+            <p className="text-sm text-red-600">{state.error}</p>
+          </div>
         )}
 
         {state.status === "done" && result && (
-          <div className="space-y-3">
-            <div className="border border-border bg-[repeating-conic-gradient(#f5f5f5_0%_25%,#ffffff_0%_50%)] bg-[length:16px_16px]">
+          <div className="space-y-4">
+            <div className="glass rounded-2xl overflow-hidden bg-[repeating-conic-gradient(#e4e4e7_0%_25%,#f0f0f3_0%_50%)] bg-[length:16px_16px]">
               <img src={result} alt="No background" className="w-full h-auto" />
             </div>
-            <Button onClick={handleDownload} className="w-full bg-foreground text-background hover:bg-foreground/90 h-9 text-xs">
+            <button
+              onClick={handleDownload}
+              className="w-full bg-foreground text-background rounded-xl py-3.5 text-sm font-medium hover:bg-foreground/90 transition-all duration-200"
+            >
               Download PNG
-            </Button>
-            <button onClick={reset} className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+            </button>
+            <button onClick={reset} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               Process another
             </button>
           </div>

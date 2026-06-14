@@ -3,45 +3,9 @@
 import Link from "next/link";
 import type { Tool } from "@/shared/types";
 import { tools } from "@/application/constants/tools";
-
-const toolHowItWorks: Record<string, string[]> = {
-  "compress-pdf": [
-    "Select or drag your PDF file into the upload area.",
-    "Choose a compression level: Lossless, Balanced, or Maximum.",
-    "Click compress. The tool analyzes your PDF and applies the best strategy.",
-    "Download your compressed PDF. Typical reduction is 30-70%.",
-  ],
-  "merge-pdf": [
-    "Drop two or more PDF files into the upload area.",
-    "Files are listed in order. Remove any you don't need.",
-    "Click merge. All pages combine into a single PDF.",
-  ],
-  "split-pdf": [
-    "Upload your PDF. The tool shows the total page count.",
-    "Enter pages to extract: commas for individual (1,3,5) or dashes for ranges (1-8).",
-    "Click extract. A new PDF with only those pages is generated.",
-  ],
-  "compress-image": [
-    "Upload a JPEG, PNG, or WebP image.",
-    "Adjust settings: target size, resolution, quality, and output format.",
-    "Click compress. Download your optimized image.",
-  ],
-  "resize-image": [
-    "Upload an image and enter the target width and height in pixels.",
-    "The tool scales the image to your exact dimensions.",
-    "Download the resized image.",
-  ],
-  "remove-background": [
-    "Upload a photo with a clear subject (person, object, product).",
-    "The AI model analyzes the image and identifies the foreground.",
-    "A transparent PNG is generated. Download it for your designs.",
-  ],
-  "color-picker": [
-    "Upload any image — a photo, screenshot, or design file.",
-    "Click anywhere on the image to pick that exact color.",
-    "Copy the hex or RGB value to your clipboard.",
-  ],
-};
+import { seoContent } from "@/application/content/seo-content";
+import { SeoContent } from "./SeoContent";
+import { JsonLd } from "./JsonLd";
 
 interface ToolPageLayoutProps {
   tool: Tool;
@@ -53,18 +17,21 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
     .map((slug) => tools.find((t) => t.slug === slug))
     .filter(Boolean) as Tool[];
 
-  const steps = toolHowItWorks[tool.slug] || [];
+  const content = seoContent[tool.slug];
+  const steps = content?.howItWorks || [];
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <Link
-        href="/"
-        className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-      >
-        ← All Tools
-      </Link>
+      <JsonLd content={content!} toolName={tool.name} slug={tool.slug} />
 
-      <div className="mt-8 mb-10">
+      {/* Breadcrumb */}
+      <nav className="text-sm text-muted-foreground mb-6">
+        <Link href="/" className="hover:text-foreground transition-colors">Home</Link>
+        <span className="mx-2">/</span>
+        <span className="text-foreground">{tool.name}</span>
+      </nav>
+
+      <div className="mb-10">
         <h1 className="text-3xl font-semibold tracking-tight">{tool.name}</h1>
         <p className="text-base text-muted-foreground mt-2 max-w-xl leading-relaxed">
           {tool.description}
@@ -91,10 +58,10 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
             <div>
               <p className="text-sm font-semibold mb-3">How it works</p>
               <ol className="space-y-3">
-                {steps.map((step, i) => (
+                {steps.map((item, i) => (
                   <li key={i} className="text-sm text-muted-foreground leading-relaxed flex gap-3">
                     <span className="text-border font-mono text-xs mt-0.5 shrink-0">{i + 1}.</span>
-                    <span>{step}</span>
+                    <span>{item.step}</span>
                   </li>
                 ))}
               </ol>
@@ -127,6 +94,9 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
           </div>
         </aside>
       </div>
+
+      {/* SEO Content */}
+      {content && <SeoContent content={content} toolName={tool.name} />}
     </div>
   );
 }

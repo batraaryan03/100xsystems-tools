@@ -30,7 +30,7 @@ export function FileUpload({
 
   if (file) {
     return (
-      <div className="border border-border p-4 bg-white">
+      <div className="glass rounded-xl p-4">
         <div className="flex items-center gap-4">
           {preview && (
             <img
@@ -45,7 +45,7 @@ export function FileUpload({
           </div>
           <button
             onClick={onReset}
-            className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+            className="neu-pressed rounded-lg px-3 py-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
           >
             Remove
           </button>
@@ -58,7 +58,7 @@ export function FileUpload({
     <div
       onDrop={onDrop}
       onDragOver={onDragOver}
-      className="border border-dashed border-border p-12 text-center hover:border-foreground/30 transition-colors cursor-pointer"
+      className="border-2 border-dashed border-border rounded-xl p-12 text-center hover:border-foreground/30 transition-colors cursor-pointer"
       onClick={() => inputRef.current?.click()}
     >
       <input
@@ -68,7 +68,7 @@ export function FileUpload({
         onChange={onInputChange}
         className="hidden"
       />
-      <p className="text-sm">
+      <p className="text-sm font-medium">
         Drop a file here, or <span className="underline">browse</span>
       </p>
       <p className="text-xs text-muted-foreground mt-1">

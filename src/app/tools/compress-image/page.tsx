@@ -2,7 +2,6 @@
 
 import { useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { FileUpload } from "@/presentation/components/composite/FileUpload";
 import { ToolPageLayout } from "@/presentation/components/composite/ToolPageLayout";
 import { useFileUpload } from "@/application/hooks/useFileUpload";
@@ -62,28 +61,27 @@ export default function CompressImagePage() {
 
   return (
     <ToolPageLayout tool={tool}>
-      <div className="space-y-5">
-        <FileUpload
-          accept={tool.fileTypes}
-          maxSize={tool.maxFileSize}
-          file={file}
-          preview={preview}
-          onDrop={onDrop}
-          onInputChange={onInputChange}
-          onReset={reset}
-          inputRef={inputRef}
-        />
+      <div className="space-y-6">
+        {/* Upload Area — Highlighted */}
+        <div className="">
+          <FileUpload
+            accept={tool.fileTypes}
+            maxSize={tool.maxFileSize}
+            file={file}
+            preview={preview}
+            onDrop={onDrop}
+            onInputChange={onInputChange}
+            onReset={reset}
+            inputRef={inputRef}
+          />
+        </div>
 
         {file && state.status === "idle" && (
           <div className="space-y-5">
             {/* Target file size */}
-            <div>
-              <label className="text-sm font-medium block mb-1">
-                Target file size
-              </label>
-              <p className="text-xs text-muted-foreground mb-2">
-                Maximum output size in megabytes. The tool will compress until the file is under this limit.
-              </p>
+            <div className="glass rounded-xl p-4">
+              <label className="text-sm font-medium block mb-1">Target file size</label>
+              <p className="text-xs text-muted-foreground mb-3">Maximum output size in megabytes.</p>
               <div className="flex items-center gap-3">
                 <input
                   type="range"
@@ -92,20 +90,16 @@ export default function CompressImagePage() {
                   step="0.1"
                   value={maxSizeMB}
                   onChange={(e) => setMaxSizeMB(Number(e.target.value))}
-                  className="flex-1 h-1 bg-muted appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:bg-foreground [&::-webkit-slider-thumb]:rounded-full"
+                  className="flex-1 h-1.5 bg-border/50 rounded-full appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:bg-foreground [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:shadow-md"
                 />
-                <span className="text-sm font-mono w-16 text-right">{maxSizeMB} MB</span>
+                <span className="text-sm font-mono w-16 text-right glass rounded-lg px-2 py-1">{maxSizeMB} MB</span>
               </div>
             </div>
 
             {/* Max resolution */}
-            <div>
-              <label className="text-sm font-medium block mb-1">
-                Max resolution
-              </label>
-              <p className="text-xs text-muted-foreground mb-2">
-                Images larger than this will be scaled down. Set to 0 to keep original dimensions.
-              </p>
+            <div className="glass rounded-xl p-4">
+              <label className="text-sm font-medium block mb-1">Max resolution</label>
+              <p className="text-xs text-muted-foreground mb-3">Images larger than this will be scaled down.</p>
               <div className="flex items-center gap-3">
                 <input
                   type="range"
@@ -114,23 +108,19 @@ export default function CompressImagePage() {
                   step="64"
                   value={maxWidthOrHeight}
                   onChange={(e) => setMaxWidthOrHeight(Number(e.target.value))}
-                  className="flex-1 h-1 bg-muted appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:bg-foreground [&::-webkit-slider-thumb]:rounded-full"
+                  className="flex-1 h-1.5 bg-border/50 rounded-full appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:bg-foreground [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:shadow-md"
                   disabled={alwaysKeepResolution}
                 />
-                <span className="text-sm font-mono w-20 text-right">
+                <span className="text-sm font-mono w-20 text-right glass rounded-lg px-2 py-1">
                   {maxWidthOrHeight === 0 ? "Original" : `${maxWidthOrHeight}px`}
                 </span>
               </div>
             </div>
 
             {/* Quality */}
-            <div>
-              <label className="text-sm font-medium block mb-1">
-                Quality
-              </label>
-              <p className="text-xs text-muted-foreground mb-2">
-                JPEG/WebP quality from 0.1 (worst) to 1.0 (best). Lower values = smaller files.
-              </p>
+            <div className="glass rounded-xl p-4">
+              <label className="text-sm font-medium block mb-1">Quality</label>
+              <p className="text-xs text-muted-foreground mb-3">JPEG/WebP quality from 0.1 (worst) to 1.0 (best).</p>
               <div className="flex items-center gap-3">
                 <input
                   type="range"
@@ -139,20 +129,15 @@ export default function CompressImagePage() {
                   step="0.05"
                   value={initialQuality}
                   onChange={(e) => setInitialQuality(Number(e.target.value))}
-                  className="flex-1 h-1 bg-muted appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:bg-foreground [&::-webkit-slider-thumb]:rounded-full"
+                  className="flex-1 h-1.5 bg-border/50 rounded-full appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:bg-foreground [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:shadow-md"
                 />
-                <span className="text-sm font-mono w-12 text-right">{Math.round(initialQuality * 100)}%</span>
+                <span className="text-sm font-mono w-12 text-right glass rounded-lg px-2 py-1">{Math.round(initialQuality * 100)}%</span>
               </div>
             </div>
 
             {/* Output format */}
-            <div>
-              <label className="text-sm font-medium block mb-1">
-                Output format
-              </label>
-              <p className="text-xs text-muted-foreground mb-2">
-                Convert to a different format if needed.
-              </p>
+            <div className="glass rounded-xl p-4">
+              <label className="text-sm font-medium block mb-2">Output format</label>
               <div className="flex gap-2">
                 {[
                   { value: "image/jpeg", label: "JPEG" },
@@ -162,10 +147,10 @@ export default function CompressImagePage() {
                   <button
                     key={opt.value}
                     onClick={() => setFileType(opt.value)}
-                    className={`px-3 py-1.5 text-xs border transition-colors ${
+                    className={`px-4 py-2 text-xs rounded-xl transition-all ${
                       fileType === opt.value
-                        ? "bg-foreground text-background border-foreground"
-                        : "border-border text-muted-foreground hover:border-foreground/30"
+                        ? "neu-pressed font-medium"
+                        : "neu-flat hover:shadow-md"
                     }`}
                   >
                     {opt.label}
@@ -196,19 +181,22 @@ export default function CompressImagePage() {
               </label>
             </div>
 
-            <Button onClick={handleCompress} className="w-full bg-foreground text-background hover:bg-foreground/90 h-11 text-sm">
+            <button
+              onClick={handleCompress}
+              className="w-full bg-foreground text-background rounded-xl py-3.5 text-sm font-medium hover:bg-foreground/90 transition-all duration-200"
+            >
               Compress Image
-            </Button>
+            </button>
           </div>
         )}
 
         {state.status === "processing" && (
-          <div className="space-y-2">
+          <div className="glass rounded-xl p-4 space-y-3">
             <p className="text-sm text-muted-foreground">{state.message || "Processing..."}</p>
             {state.progress !== undefined && (
-              <div className="w-full bg-muted h-1">
+              <div className="w-full bg-border/50 rounded-full h-1.5">
                 <div
-                  className="bg-foreground h-1 transition-all duration-300"
+                  className="bg-foreground h-1.5 rounded-full transition-all duration-300"
                   style={{ width: `${state.progress}%` }}
                 />
               </div>
@@ -217,24 +205,26 @@ export default function CompressImagePage() {
         )}
 
         {state.status === "error" && (
-          <p className="text-sm text-red-600">{state.error}</p>
+          <div className="glass rounded-xl p-4">
+            <p className="text-sm text-red-600">{state.error}</p>
+          </div>
         )}
 
         {state.status === "done" && result && (
           <div className="space-y-4">
-            <div className="border border-border p-4">
-              <p className="text-sm font-medium mb-2">Result</p>
+            <div className="glass rounded-2xl p-6">
+              <p className="text-sm font-medium mb-3">Result</p>
               <div className="grid grid-cols-3 gap-4 text-center">
                 <div>
-                  <p className="text-2xl font-medium">{formatBytes(result.originalSize)}</p>
+                  <p className="text-2xl font-semibold">{formatBytes(result.originalSize)}</p>
                   <p className="text-xs text-muted-foreground">Original</p>
                 </div>
                 <div>
-                  <p className="text-2xl font-medium">{formatBytes(result.compressedSize)}</p>
+                  <p className="text-2xl font-semibold">{formatBytes(result.compressedSize)}</p>
                   <p className="text-xs text-muted-foreground">Compressed</p>
                 </div>
                 <div>
-                  <p className="text-2xl font-medium">
+                  <p className="text-2xl font-semibold">
                     {((1 - result.compressedSize / result.originalSize) * 100).toFixed(0)}%
                   </p>
                   <p className="text-xs text-muted-foreground">Saved</p>
@@ -244,20 +234,23 @@ export default function CompressImagePage() {
 
             {preview && (
               <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <p className="text-xs text-muted-foreground mb-1">Before</p>
-                  <img src={preview} alt="Original" className="w-full border border-border" />
+                <div className="glass rounded-xl overflow-hidden">
+                  <p className="text-xs text-muted-foreground p-2 text-center">Before</p>
+                  <img src={preview} alt="Original" className="w-full" />
                 </div>
-                <div>
-                  <p className="text-xs text-muted-foreground mb-1">After</p>
-                  <img src={URL.createObjectURL(result.blob)} alt="Compressed" className="w-full border border-border" />
+                <div className="glass rounded-xl overflow-hidden">
+                  <p className="text-xs text-muted-foreground p-2 text-center">After</p>
+                  <img src={URL.createObjectURL(result.blob)} alt="Compressed" className="w-full" />
                 </div>
               </div>
             )}
 
-            <Button onClick={handleDownload} className="w-full bg-foreground text-background hover:bg-foreground/90 h-11 text-sm">
+            <button
+              onClick={handleDownload}
+              className="w-full bg-foreground text-background rounded-xl py-3.5 text-sm font-medium hover:bg-foreground/90 transition-all duration-200"
+            >
               Download
-            </Button>
+            </button>
             <button onClick={reset} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               Compress another image
             </button>

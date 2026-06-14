@@ -12,6 +12,16 @@ export interface Tool {
   maxFileSize: number;
 }
 
+export interface ToolSeo {
+  seoTitle: string;
+  seoDescription: string;
+  keywords: string[];
+  longDescription: string;
+  howItWorks: { step: string; detail: string }[];
+  faq: { q: string; a: string }[];
+  relatedContent: string;
+}
+
 export interface FileResult {
   blob: Blob;
   filename: string;

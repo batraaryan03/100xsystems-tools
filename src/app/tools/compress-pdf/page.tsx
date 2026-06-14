@@ -73,17 +73,17 @@ export default function CompressPDFPage() {
 
   return (
     <ToolPageLayout tool={tool}>
-      <div className="space-y-5">
+      <div className="space-y-6">
         <FileUpload
-          accept={tool.fileTypes}
-          maxSize={tool.maxFileSize}
-          file={file}
-          preview={preview}
-          onDrop={onDrop}
-          onInputChange={onInputChange}
-          onReset={reset}
-          inputRef={inputRef}
-        />
+            accept={tool.fileTypes}
+            maxSize={tool.maxFileSize}
+            file={file}
+            preview={preview}
+            onDrop={onDrop}
+            onInputChange={onInputChange}
+            onReset={reset}
+            inputRef={inputRef}
+          />
 
         {file && state.status === "idle" && (
           <div className="space-y-5">
@@ -97,7 +97,7 @@ export default function CompressPDFPage() {
                   <button
                     key={p.id}
                     onClick={() => setPreset(p.id)}
-                    className={`w-full text-left p-3 border transition-colors ${
+                    className={`w-full text-left p-4 rounded-xl transition-all duration-200 border ${
                       preset === p.id
                         ? "border-foreground bg-foreground/5"
                         : "border-border hover:border-foreground/30"
@@ -109,25 +109,28 @@ export default function CompressPDFPage() {
                         <span className="text-xs text-muted-foreground">Selected</span>
                       )}
                     </div>
-                    <p className="text-xs text-muted-foreground mt-0.5">{p.description}</p>
+                    <p className="text-xs text-muted-foreground mt-1">{p.description}</p>
                   </button>
                 ))}
               </div>
             </div>
 
-            <Button onClick={handleCompress} className="w-full bg-foreground text-background hover:bg-foreground/90 h-11 text-sm">
+            <button
+              onClick={handleCompress}
+              className="w-full bg-foreground text-background rounded-xl py-3.5 text-sm font-medium hover:bg-foreground/90 transition-all duration-200"
+            >
               Compress PDF
-            </Button>
+            </button>
           </div>
         )}
 
         {state.status === "processing" && (
-          <div className="space-y-2">
+          <div className="glass rounded-xl p-4 space-y-3">
             <p className="text-sm text-muted-foreground">{state.message || "Processing..."}</p>
             {state.progress !== undefined && (
-              <div className="w-full bg-muted h-1">
+              <div className="w-full bg-border/50 rounded-full h-1.5">
                 <div
-                  className="bg-foreground h-1 transition-all duration-300"
+                  className="bg-foreground h-1.5 rounded-full transition-all duration-300"
                   style={{ width: `${state.progress}%` }}
                 />
               </div>
@@ -136,24 +139,26 @@ export default function CompressPDFPage() {
         )}
 
         {state.status === "error" && (
-          <p className="text-sm text-red-600">{state.error}</p>
+          <div className="glass rounded-xl p-4">
+            <p className="text-sm text-red-600">{state.error}</p>
+          </div>
         )}
 
         {state.status === "done" && result && (
           <div className="space-y-4">
-            <div className="border border-border p-4">
-              <p className="text-sm font-medium mb-2">Result</p>
+            <div className="glass rounded-2xl p-6">
+              <p className="text-sm font-medium mb-3">Result</p>
               <div className="grid grid-cols-3 gap-4 text-center">
                 <div>
-                  <p className="text-2xl font-medium">{formatBytes(result.originalSize)}</p>
+                  <p className="text-2xl font-semibold">{formatBytes(result.originalSize)}</p>
                   <p className="text-xs text-muted-foreground">Original</p>
                 </div>
                 <div>
-                  <p className="text-2xl font-medium">{formatBytes(result.compressedSize)}</p>
+                  <p className="text-2xl font-semibold">{formatBytes(result.compressedSize)}</p>
                   <p className="text-xs text-muted-foreground">Compressed</p>
                 </div>
                 <div>
-                  <p className="text-2xl font-medium">{result.stats.percentageSaved.toFixed(0)}%</p>
+                  <p className="text-2xl font-semibold">{result.stats.percentageSaved.toFixed(0)}%</p>
                   <p className="text-xs text-muted-foreground">Saved</p>
                 </div>
               </div>
@@ -164,9 +169,12 @@ export default function CompressPDFPage() {
               <p>Processing time: {(result.stats.processingTime / 1000).toFixed(1)}s</p>
             </div>
 
-            <Button onClick={handleDownload} className="w-full bg-foreground text-background hover:bg-foreground/90 h-11 text-sm">
+            <button
+              onClick={handleDownload}
+              className="w-full bg-foreground text-background rounded-xl py-3.5 text-sm font-medium hover:bg-foreground/90 transition-all duration-200"
+            >
               Download
-            </Button>
+            </button>
             <button onClick={reset} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               Compress another PDF
             </button>

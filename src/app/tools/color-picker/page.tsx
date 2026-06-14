@@ -69,28 +69,33 @@ export default function ColorPickerPage() {
 
   return (
     <ToolPageLayout tool={tool}>
-      <div className="space-y-4">
-        <FileUpload
-          accept={tool.fileTypes}
-          maxSize={tool.maxFileSize}
-          file={file}
-          preview={preview}
-          onDrop={onDrop}
-          onInputChange={onInputChange}
-          onReset={() => { reset(); setColors([]); }}
-          inputRef={inputRef}
-        />
+      <div className="space-y-6">
+        <div className="">
+          <FileUpload
+            accept={tool.fileTypes}
+            maxSize={tool.maxFileSize}
+            file={file}
+            preview={preview}
+            onDrop={onDrop}
+            onInputChange={onInputChange}
+            onReset={() => { reset(); setColors([]); }}
+            inputRef={inputRef}
+          />
+        </div>
 
         {file && state.status === "idle" && (
-          <Button onClick={handleImageLoad} className="w-full bg-foreground text-background hover:bg-foreground/90 h-9 text-xs">
-            Load
-          </Button>
+          <button
+            onClick={handleImageLoad}
+            className="w-full bg-foreground text-background rounded-xl py-3.5 text-sm font-medium hover:bg-foreground/90 transition-all duration-200"
+          >
+            Load Image
+          </button>
         )}
 
         {state.status === "done" && (
           <div className="space-y-4">
-            <p className="text-xs text-muted-foreground">Click to pick a color.</p>
-            <div className="border border-border overflow-hidden">
+            <p className="text-sm text-muted-foreground">Click anywhere on the image to pick a color.</p>
+            <div className="glass rounded-2xl overflow-hidden">
               <canvas
                 ref={canvasRef}
                 onClick={handleCanvasClick}
@@ -100,21 +105,21 @@ export default function ColorPickerPage() {
             </div>
 
             {colors.length > 0 && (
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 {colors.map((color, i) => (
                   <div
                     key={i}
-                    className="flex items-center gap-3 py-2 border-b border-border"
+                    className="glass rounded-xl p-3 flex items-center gap-3"
                   >
                     <div
-                      className="w-6 h-6 border border-border shrink-0"
+                      className="w-8 h-8 rounded-lg shrink-0 shadow-inner"
                       style={{ backgroundColor: color.hex }}
                     />
-                    <span className="text-xs font-mono">{color.hex}</span>
+                    <span className="text-sm font-mono">{color.hex}</span>
                     <span className="text-xs text-muted-foreground">{color.rgb}</span>
                     <button
                       onClick={() => copyToClipboard(color.hex, i)}
-                      className="ml-auto text-[10px] text-muted-foreground hover:text-foreground transition-colors"
+                      className="ml-auto glass rounded-lg px-2 py-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
                     >
                       {copiedIndex === i ? "copied" : "copy"}
                     </button>

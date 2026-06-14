@@ -1,9 +1,14 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import Link from "next/link";
 import { Input } from "@/components/ui/input";
 import { ToolCard } from "@/presentation/components/composite/ToolCard";
 import { tools, categories } from "@/application/constants/tools";
+import { Highlighter } from "@/components/ui/highlighter";
+import { NumberTicker } from "@/components/ui/number-ticker";
+import { DotPattern } from "@/components/ui/dot-pattern";
+import { NoiseTexture } from "@/components/ui/noise-texture";
 
 export default function Home() {
   const [search, setSearch] = useState("");
@@ -23,25 +28,59 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="border-b border-border">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      {/* Hero + Tools Grid */}
+      <section className="relative border-b border-border overflow-hidden">
+        <DotPattern className="opacity-30" width={20} height={20} cr={1} />
+        <NoiseTexture className="opacity-20" noiseOpacity={0.3} />
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight max-w-2xl leading-tight">
-            Free browser tools for everyday files.
+            Free browser tools for{" "}
+            <Highlighter action="highlight" color="#ffd1dc" isView>
+              everyday files
+            </Highlighter>
+            .
           </h1>
           <p className="text-lg text-muted-foreground mt-4 max-w-xl leading-relaxed">
             Merge PDFs, resize images, remove backgrounds, and more.
             Everything runs in your browser — no uploads, no signups, no tracking.
           </p>
-          <div className="flex flex-wrap gap-4 mt-8 text-sm text-muted-foreground">
-            <span>100% browser-based</span>
-            <span className="text-border">|</span>
-            <span>No data collection</span>
-            <span className="text-border">|</span>
-            <span>Always free</span>
-            <span className="text-border">|</span>
-            <span>Fast and secure</span>
+
+          <div className="mt-10 max-w-sm">
+            <Input
+              placeholder="Search tools..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="bg-white border-border h-10 text-sm"
+            />
           </div>
+
+          <div className="flex gap-1 mt-4 mb-8">
+            {categories.map((cat) => (
+              <button
+                key={cat.slug}
+                onClick={() => setActiveCategory(cat.slug)}
+                className={`px-4 py-1.5 text-sm transition-colors ${
+                  activeCategory === cat.slug
+                    ? "bg-foreground text-background"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {cat.name}
+              </button>
+            ))}
+          </div>
+
+          <div id="tools" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {filteredTools.map((tool) => (
+              <ToolCard key={tool.slug} tool={tool} />
+            ))}
+          </div>
+
+          {filteredTools.length === 0 && (
+            <p className="text-sm text-muted-foreground py-12 text-center">
+              No tools found.
+            </p>
+          )}
         </div>
       </section>
 
@@ -113,68 +152,26 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Tools Grid */}
-      <section>
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-          <h2 className="text-lg font-semibold mb-6">All tools</h2>
-
-          <div className="max-w-sm mb-6">
-            <Input
-              placeholder="Search tools..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="bg-white border-border h-10 text-sm"
-            />
-          </div>
-
-          <div className="flex gap-1 mb-8">
-            {categories.map((cat) => (
-              <button
-                key={cat.slug}
-                onClick={() => setActiveCategory(cat.slug)}
-                className={`px-4 py-1.5 text-sm transition-colors ${
-                  activeCategory === cat.slug
-                    ? "bg-foreground text-background"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {cat.name}
-              </button>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filteredTools.map((tool) => (
-              <ToolCard key={tool.slug} tool={tool} />
-            ))}
-          </div>
-
-          {filteredTools.length === 0 && (
-            <p className="text-sm text-muted-foreground py-12 text-center">
-              No tools found.
-            </p>
-          )}
-        </div>
-      </section>
-
-      {/* Trust Badges */}
+      {/* Trust Badges with NumberTicker */}
       <section className="border-t border-border">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div>
-              <p className="text-2xl font-semibold">0</p>
+              <p className="text-3xl font-semibold">
+                <NumberTicker value={0} />
+              </p>
               <p className="text-sm text-muted-foreground mt-1">Files uploaded</p>
             </div>
             <div>
-              <p className="text-2xl font-semibold">$0</p>
+              <p className="text-3xl font-semibold">$<NumberTicker value={0} /></p>
               <p className="text-sm text-muted-foreground mt-1">Forever free</p>
             </div>
             <div>
-              <p className="text-2xl font-semibold">100%</p>
+              <p className="text-3xl font-semibold"><NumberTicker value={100} />%</p>
               <p className="text-sm text-muted-foreground mt-1">Private</p>
             </div>
             <div>
-              <p className="text-2xl font-semibold">7</p>
+              <p className="text-3xl font-semibold"><NumberTicker value={7} /></p>
               <p className="text-sm text-muted-foreground mt-1">Tools available</p>
             </div>
           </div>
@@ -231,6 +228,19 @@ export default function Home() {
               </details>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Unsplash Attribution */}
+      <section className="border-t border-border">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <p className="text-xs text-muted-foreground/60">
+            Photos by Mikhail Vasilyev, Carlos Muza, Alejandro Escamilla, Darius Bashar,
+            Caio Resende, Aiony Haust, and Kobby Mendez on{" "}
+            <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">
+              Unsplash
+            </a>
+          </p>
         </div>
       </section>
     </>
