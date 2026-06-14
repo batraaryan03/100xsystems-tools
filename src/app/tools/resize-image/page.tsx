@@ -81,7 +81,7 @@ export default function ResizeImagePage() {
                     type="number"
                     value={width}
                     onChange={(e) => setWidth(Number(e.target.value))}
-                    className="bg-transparent border-border/50 h-10 text-sm neu-pressed rounded-xl"
+                    className="bg-transparent border border-border rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-foreground/30"
                   />
                 </div>
                 <div>
@@ -90,7 +90,7 @@ export default function ResizeImagePage() {
                     type="number"
                     value={height}
                     onChange={(e) => setHeight(Number(e.target.value))}
-                    className="bg-transparent border-border/50 h-10 text-sm neu-pressed rounded-xl"
+                    className="bg-transparent border border-border rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-foreground/30"
                   />
                 </div>
               </div>

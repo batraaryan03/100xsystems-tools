@@ -116,7 +116,7 @@ export default function SplitPDFPage() {
                 placeholder="1,3,5-8"
                 value={pageRange}
                 onChange={(e) => setPageRange(e.target.value)}
-                className="bg-transparent border-border/50 h-10 text-sm neu-pressed rounded-xl"
+                className="bg-transparent border border-border rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-foreground/30"
               />
             </div>
             <button

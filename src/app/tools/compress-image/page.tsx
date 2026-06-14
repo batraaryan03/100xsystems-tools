@@ -149,8 +149,8 @@ export default function CompressImagePage() {
                     onClick={() => setFileType(opt.value)}
                     className={`px-4 py-2 text-xs rounded-xl transition-all ${
                       fileType === opt.value
-                        ? "neu-pressed font-medium"
-                        : "neu-flat hover:shadow-md"
+                        ? "border-foreground bg-foreground/5 font-medium"
+                        : "border-border hover:border-foreground/30"
                     }`}
                   >
                     {opt.label}

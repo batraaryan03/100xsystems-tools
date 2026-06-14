@@ -1,4 +1,4 @@
-export type ToolCategory = "pdf" | "image" | "ai" | "developer";
+export type ToolCategory = "pdf" | "image" | "ai" | "developer" | "youtube" | "text";
 
 export interface Tool {
   slug: string;

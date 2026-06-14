@@ -84,6 +84,31 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Demo Video */}
+      <section className="border-b border-border">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+          <h2 className="text-lg font-semibold mb-4">See it in action</h2>
+          <p className="text-sm text-muted-foreground mb-6 max-w-xl">
+            Everything runs in your browser. No uploads, no waiting. Just drop a file and get your result instantly.
+          </p>
+          <div className="glass rounded-2xl overflow-hidden">
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              poster="https://images.pexels.com/photos/5926382/pexels-photo-5926382.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+              className="w-full aspect-video object-cover"
+            >
+              <source src="https://videos.pexels.com/video-files/5926382/5926382-hd_1920_1080_25fps.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <p className="text-xs text-muted-foreground/60 mt-3">
+            Video by Artem Podrez on Pexels
+          </p>
+        </div>
+      </section>
+
       {/* How It Works */}
       <section className="border-b border-border">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">

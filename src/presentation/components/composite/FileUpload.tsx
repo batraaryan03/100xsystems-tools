@@ -45,7 +45,7 @@ export function FileUpload({
           </div>
           <button
             onClick={onReset}
-            className="neu-pressed rounded-lg px-3 py-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
+            className="border border-border rounded-lg px-3 py-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
           >
             Remove
           </button>

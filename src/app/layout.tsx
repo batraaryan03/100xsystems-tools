@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { Navbar } from "@/presentation/components/layout/Navbar";
 import { Footer } from "@/presentation/components/layout/Footer";
+import { BottomDock } from "@/presentation/components/layout/BottomDock";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -32,8 +33,9 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col">
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 pb-20">{children}</main>
         <Footer />
+        <BottomDock />
       </body>
     </html>
   );
