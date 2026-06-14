@@ -4,7 +4,7 @@ export const tools: Tool[] = [
   {
     slug: "compress-pdf",
     name: "Compress PDF",
-    description: "Reduce PDF file size without quality loss.",
+    description: "Shrink your PDF file size without losing quality. Ideal for email attachments and uploads.",
     category: "pdf",
     icon: "FileDown",
     href: "/tools/compress-pdf",
@@ -15,7 +15,7 @@ export const tools: Tool[] = [
   {
     slug: "merge-pdf",
     name: "Merge PDF",
-    description: "Merge multiple PDF files into one.",
+    description: "Combine multiple PDF files into a single document. Drag to reorder before merging.",
     category: "pdf",
     icon: "Combine",
     href: "/tools/merge-pdf",
@@ -26,7 +26,7 @@ export const tools: Tool[] = [
   {
     slug: "split-pdf",
     name: "Split PDF",
-    description: "Extract pages or split PDF into multiple files.",
+    description: "Extract specific pages from a PDF. Choose which pages to keep or remove.",
     category: "pdf",
     icon: "Scissors",
     href: "/tools/split-pdf",
@@ -37,7 +37,7 @@ export const tools: Tool[] = [
   {
     slug: "compress-image",
     name: "Compress Image",
-    description: "Reduce image file size without losing quality.",
+    description: "Reduce JPEG, PNG, or WebP file size while preserving visual quality.",
     category: "image",
     icon: "Image",
     href: "/tools/compress-image",
@@ -48,7 +48,7 @@ export const tools: Tool[] = [
   {
     slug: "resize-image",
     name: "Resize Image",
-    description: "Resize images to custom dimensions quickly.",
+    description: "Change image dimensions to exact pixel values. Useful for web, social media, or print.",
     category: "image",
     icon: "Maximize",
     href: "/tools/resize-image",
@@ -59,7 +59,7 @@ export const tools: Tool[] = [
   {
     slug: "remove-background",
     name: "Remove Background",
-    description: "Remove backgrounds from images using AI in your browser.",
+    description: "AI-powered background removal. Isolates the subject and creates a transparent PNG.",
     category: "ai",
     icon: "Wand2",
     href: "/tools/remove-background",
@@ -70,7 +70,7 @@ export const tools: Tool[] = [
   {
     slug: "color-picker",
     name: "Color Picker",
-    description: "Extract color palette from any image.",
+    description: "Upload an image and click anywhere to extract its exact hex and RGB color values.",
     category: "image",
     icon: "Palette",
     href: "/tools/color-picker",
