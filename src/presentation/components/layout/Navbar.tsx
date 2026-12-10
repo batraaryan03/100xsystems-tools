@@ -1,25 +1,35 @@
-"use client";
-
 import Link from "next/link";
 
 export function Navbar() {
   return (
-    <nav className="sticky top-0 z-50 border-b border-border/30" style={{ background: "rgba(255,255,255,0.85)", backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)" }}>
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-14">
-          <Link href="/" className="text-base font-semibold tracking-tight">
-            100X Tools
+    <header className="border-b border-border">
+      <nav
+        aria-label="Primary"
+        className="mx-auto flex w-full max-w-5xl flex-col gap-2 px-5 py-3 sm:h-16 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-8 sm:py-0"
+      >
+        <Link href="/" className="whitespace-nowrap text-[15px] font-medium tracking-tight">
+          Browser tools
+        </Link>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted-foreground">
+          <Link href="/" className="whitespace-nowrap transition-colors hover:text-foreground">
+            All tools
           </Link>
-          <div className="flex items-center gap-6">
-            <Link href="/" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              Tools
-            </Link>
-            <Link href="/about" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              About
-            </Link>
-          </div>
+          <Link href="/browser-ai" className="whitespace-nowrap transition-colors hover:text-foreground">
+            Browser AI
+          </Link>
+          <Link href="/engineering" className="whitespace-nowrap transition-colors hover:text-foreground">
+            Engineering
+          </Link>
+          <a
+            href="https://aryanbatras.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden whitespace-nowrap transition-colors hover:text-foreground sm:inline"
+          >
+            aryanbatras.com <span aria-hidden="true">↗</span>
+          </a>
         </div>
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 }

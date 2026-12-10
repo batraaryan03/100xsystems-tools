@@ -1,29 +1,13 @@
 import type { Metadata } from "next";
-import { seoContent } from "@/application/content/seo-content";
+import { tools } from "@/application/constants/tools";
 
-const content = seoContent["merge-pdf"];
+const tool = tools.find((item) => item.slug === "merge-pdf");
 
 export const metadata: Metadata = {
-  title: content.seoTitle,
-  description: content.seoDescription,
-  keywords: content.keywords,
-  openGraph: {
-    title: content.seoTitle,
-    description: content.seoDescription,
-    url: "https://100x.tools/tools/merge-pdf",
-    siteName: "100X Tools",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: content.seoTitle,
-    description: content.seoDescription,
-  },
-  alternates: {
-    canonical: "https://100x.tools/tools/merge-pdf",
-  },
+  title: tool?.name ?? "merge-pdf",
+  description: tool?.description,
 };
 
-export default function MergePdfLayout({ children }: { children: React.ReactNode }) {
+export default function ToolLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }

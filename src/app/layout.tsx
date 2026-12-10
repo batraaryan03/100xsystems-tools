@@ -1,19 +1,35 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
 import { Navbar } from "@/presentation/components/layout/Navbar";
 import { Footer } from "@/presentation/components/layout/Footer";
-import { BottomDock } from "@/presentation/components/layout/BottomDock";
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
+const instrument = Instrument_Sans({
+  variable: "--font-instrument",
   subsets: ["latin"],
-  weight: ["200", "300", "400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "100X Tools — Free Browser Tools for Everyday Files",
-  description: "Merge PDFs, resize images, and convert files — right in your browser. No uploads. Free. Private by design.",
+  metadataBase: new URL("https://tools.aryanbatras.com"),
+  title: {
+    default: "Browser Tools — Aryan Batra",
+    template: "%s — Browser Tools",
+  },
+  description:
+    "PDF, image, text, and YouTube utilities that run in your browser, plus small language models that run on your device.",
+  openGraph: {
+    type: "website",
+    siteName: "Browser Tools",
+    url: "https://tools.aryanbatras.com",
+  },
+  robots: { index: true, follow: true },
+};
+
+export const viewport = {
+  themeColor: "#f4f2ed",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -22,20 +38,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${plusJakarta.variable} h-full antialiased`}>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cause:wght@100..900&family=Stack+Sans+Notch:wght@200..700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="min-h-full flex flex-col">
+    <html lang="en" className={instrument.variable}>
+      <body className="flex min-h-dvh flex-col">
         <Navbar />
-        <main className="flex-1 pb-20">{children}</main>
+        <main className="flex-1">{children}</main>
         <Footer />
-        <BottomDock />
       </body>
     </html>
   );

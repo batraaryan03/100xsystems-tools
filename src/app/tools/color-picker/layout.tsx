@@ -1,29 +1,13 @@
 import type { Metadata } from "next";
-import { seoContent } from "@/application/content/seo-content";
+import { tools } from "@/application/constants/tools";
 
-const content = seoContent["color-picker"];
+const tool = tools.find((item) => item.slug === "color-picker");
 
 export const metadata: Metadata = {
-  title: content.seoTitle,
-  description: content.seoDescription,
-  keywords: content.keywords,
-  openGraph: {
-    title: content.seoTitle,
-    description: content.seoDescription,
-    url: "https://100x.tools/tools/color-picker",
-    siteName: "100X Tools",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: content.seoTitle,
-    description: content.seoDescription,
-  },
-  alternates: {
-    canonical: "https://100x.tools/tools/color-picker",
-  },
+  title: tool?.name ?? "color-picker",
+  description: tool?.description,
 };
 
-export default function ColorPickerLayout({ children }: { children: React.ReactNode }) {
+export default function ToolLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }

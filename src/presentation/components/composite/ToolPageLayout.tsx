@@ -1,11 +1,6 @@
-"use client";
-
 import Link from "next/link";
 import type { Tool } from "@/shared/types";
 import { tools } from "@/application/constants/tools";
-import { seoContent } from "@/application/content/seo-content";
-import { SeoContent } from "./SeoContent";
-import { JsonLd } from "./JsonLd";
 
 interface ToolPageLayoutProps {
   tool: Tool;
@@ -14,71 +9,41 @@ interface ToolPageLayoutProps {
 
 export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
   const relatedTools = tool.relatedSlugs
-    .map((slug) => tools.find((t) => t.slug === slug))
+    .map((slug) => tools.find((item) => item.slug === slug))
     .filter(Boolean) as Tool[];
 
-  const content = seoContent[tool.slug];
-  const steps = content?.howItWorks || [];
-
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <JsonLd content={content!} toolName={tool.name} slug={tool.slug} />
-
-      {/* Breadcrumb */}
-      <nav className="text-sm text-muted-foreground mb-6">
-        <Link href="/" className="hover:text-foreground transition-colors">Home</Link>
-        <span className="mx-2">/</span>
+    <div className="mx-auto w-full max-w-5xl px-5 py-10 sm:px-8 sm:py-14">
+      <nav className="mb-8 text-sm text-muted-foreground" aria-label="Breadcrumb">
+        <Link href="/" className="transition-colors hover:text-foreground">
+          All tools
+        </Link>
+        <span className="mx-2" aria-hidden="true">/</span>
         <span className="text-foreground">{tool.name}</span>
       </nav>
 
-      <div className="mb-10">
-        <h1 className="text-3xl font-semibold tracking-tight">{tool.name}</h1>
-        <p className="text-base text-muted-foreground mt-2 max-w-xl leading-relaxed">
+      <header className="max-w-2xl">
+        <h1 className="text-3xl font-normal tracking-tight sm:text-4xl">{tool.name}</h1>
+        <p className="mt-3 text-base leading-relaxed text-muted-foreground">
           {tool.description}
         </p>
-      </div>
+      </header>
 
-      {/* Feature badges */}
-      <div className="flex flex-wrap gap-3 mb-8">
-        {["100% browser-based", "No upload required", "Free forever", "Fast processing"].map((badge) => (
-          <span
-            key={badge}
-            className="px-3 py-1 text-xs border border-border text-muted-foreground"
-          >
-            {badge}
-          </span>
-        ))}
-      </div>
+      <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_240px]">
+        <div className="min-w-0">{children}</div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-10">
-        <div>{children}</div>
-
-        <aside className="space-y-8">
-          {steps.length > 0 && (
-            <div>
-              <p className="text-sm font-semibold mb-3">How it works</p>
-              <ol className="space-y-3">
-                {steps.map((item, i) => (
-                  <li key={i} className="text-sm text-muted-foreground leading-relaxed flex gap-3">
-                    <span className="text-border font-mono text-xs mt-0.5 shrink-0">{i + 1}.</span>
-                    <span>{item.step}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          )}
-
+        <aside className="space-y-8 text-sm">
           {relatedTools.length > 0 && (
             <div>
-              <p className="text-sm font-semibold mb-3">Related tools</p>
-              <ul className="space-y-2">
-                {relatedTools.map((t) => (
-                  <li key={t.slug}>
+              <p className="font-medium">Related</p>
+              <ul className="mt-3 space-y-2">
+                {relatedTools.map((related) => (
+                  <li key={related.slug}>
                     <Link
-                      href={t.href}
-                      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                      href={related.href}
+                      className="text-muted-foreground transition-colors hover:text-foreground"
                     >
-                      {t.name}
+                      {related.name}
                     </Link>
                   </li>
                 ))}
@@ -86,17 +51,19 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
             </div>
           )}
 
-          <div className="border-t border-border pt-6">
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              All processing happens in your browser.
-              Your files are never uploaded to any server.
+          <div className="border-t border-border pt-5 leading-relaxed text-muted-foreground">
+            <p>
+              This tool runs in your browser. Files stay on this device.
             </p>
+            <Link
+              href="/engineering"
+              className="mt-2 inline-block underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current"
+            >
+              How it works
+            </Link>
           </div>
         </aside>
       </div>
-
-      {/* SEO Content */}
-      {content && <SeoContent content={content} toolName={tool.name} />}
     </div>
   );
 }

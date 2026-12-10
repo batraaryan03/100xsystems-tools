@@ -1,29 +1,13 @@
 import type { Metadata } from "next";
-import { seoContent } from "@/application/content/seo-content";
+import { tools } from "@/application/constants/tools";
 
-const content = seoContent["text-cleaner"];
+const tool = tools.find((item) => item.slug === "text-cleaner");
 
 export const metadata: Metadata = {
-  title: content?.seoTitle ?? "text cleaner — 100X Tools",
-  description: content?.seoDescription ?? "",
-  keywords: content?.keywords ?? [],
-  openGraph: {
-    title: content?.seoTitle ?? "text cleaner — 100X Tools",
-    description: content?.seoDescription ?? "",
-    url: "https://100x.tools/tools/text-cleaner",
-    siteName: "100X Tools",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: content?.seoTitle ?? "text cleaner — 100X Tools",
-    description: content?.seoDescription ?? "",
-  },
-  alternates: {
-    canonical: "https://100x.tools/tools/text-cleaner",
-  },
+  title: tool?.name ?? "text-cleaner",
+  description: tool?.description,
 };
 
-export default function Layout({ children }: { children: React.ReactNode }) {
+export default function ToolLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }

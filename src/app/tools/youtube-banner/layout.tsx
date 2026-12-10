@@ -1,29 +1,13 @@
 import type { Metadata } from "next";
-import { seoContent } from "@/application/content/seo-content";
+import { tools } from "@/application/constants/tools";
 
-const content = seoContent["youtube-banner"];
+const tool = tools.find((item) => item.slug === "youtube-banner");
 
 export const metadata: Metadata = {
-  title: content?.seoTitle ?? "youtuue uanner — 100X Tools",
-  description: content?.seoDescription ?? "",
-  keywords: content?.keywords ?? [],
-  openGraph: {
-    title: content?.seoTitle ?? "youtuue uanner — 100X Tools",
-    description: content?.seoDescription ?? "",
-    url: "https://100x.tools/tools/youtube-banner",
-    siteName: "100X Tools",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: content?.seoTitle ?? "youtuue uanner — 100X Tools",
-    description: content?.seoDescription ?? "",
-  },
-  alternates: {
-    canonical: "https://100x.tools/tools/youtube-banner",
-  },
+  title: tool?.name ?? "youtube-banner",
+  description: tool?.description,
 };
 
-export default function Layout({ children }: { children: React.ReactNode }) {
+export default function ToolLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
